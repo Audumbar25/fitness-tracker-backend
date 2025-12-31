@@ -3,6 +3,9 @@ package com.project.fitness.Model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.project.fitness.Enums.ActivityType;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -12,6 +15,9 @@ import java.util.List;
 import java.util.Map;
 
 @Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Activity {
     // Primary key of the entity.
     // Automatically generates a unique UUID value for each record.
@@ -60,7 +66,7 @@ public class Activity {
      * - Hibernate uses this field to automatically map
      *   activity.user_id → user.id.
      */
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id",nullable = false,foreignKey = @ForeignKey(name = "fk_activity_user"))
     @JsonIgnore
     private User user;
